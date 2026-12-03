@@ -1,0 +1,8 @@
+# Mode pengembangan: kode di laptop di-mount ke container,
+# dan dev-watch.js menjalankan ulang server saat berkas berubah.
+services:
+  inventaris-lab:
+    volumes:
+      - .:/app
+      - /app/node_modules
+    command: ["node", "dev-watch.js"]

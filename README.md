@@ -32,6 +32,38 @@ docker compose ps
 
 Buka <http://localhost:8080>.
 
+## Mode pengembangan (live reload)
+
+Jalankan stack dengan berkas dev:
+
+```bash
+docker compose -f docker-compose.yml -f docker-compose.dev.yml up -d
+```
+
+Sekarang `server.js` di-mount ke container. Setiap kali berkas disimpan,
+`dev-watch.js` menjalankan ulang server secara otomatis.
+
+Lihat log:
+
+```bash
+docker compose -f docker-compose.yml -f docker-compose.dev.yml logs -f inventaris-lab
+```
+
+Di VS Code:
+
+1. Buka folder proyek ini.
+2. Jalankan perintah di atas dari terminal VS Code.
+3. Edit `server.js`, simpan, lalu refresh <http://localhost:8080>.
+
+Atau gunakan extension **Dev Containers**:
+`Ctrl+Shift+P` → **Dev Containers: Reopen in Container**.
+
+Kembali ke mode normal:
+
+```bash
+docker compose up -d
+```
+
 ## Endpoint
 
 | Endpoint | Keterangan |
